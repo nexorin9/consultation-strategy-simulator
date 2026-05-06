@@ -1,0 +1,48 @@
+{
+  "name": "consultation-strategy-simulator",
+  "version": "1.0.0",
+  "description": "会诊时效博弈推演器 — 将多科室会诊流程建模为多玩家博弈游戏，用离散事件仿真推演不同响应策略下的等待时间分布，输出科室级策略评分",
+  "type": "module",
+  "main": "dist/cli/index.js",
+  "bin": {
+    "consultation-sim": "dist/cli/index.js"
+  },
+  "scripts": {
+    "copy-schema": "node -e \"const fs=require('fs');fs.mkdirSync('dist/db',{recursive:true});fs.copyFileSync('src/db/schema.sql','dist/db/schema.sql')\"",
+    "build": "npm run copy-schema && tsc",
+    "start": "node dist/cli/index.js",
+    "cli": "tsx src/cli/index.ts",
+    "generate-sample": "tsx scripts/generate-sample-data.ts",
+    "test": "vitest run",
+    "lint": "eslint src/",
+    "format": "prettier --write src/"
+  },
+  "keywords": [
+    "consultation",
+    "game-theory",
+    "simulation",
+    "hospital",
+    "department"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "cli-table3": "^0.6.5",
+    "commander": "^14.0.3",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/commander": "^2.12.0",
+    "@types/node": "^25.6.0",
+    "@typescript-eslint/eslint-plugin": "^8.59.2",
+    "@typescript-eslint/parser": "^8.59.2",
+    "@vitest/ui": "^4.1.5",
+    "eslint": "^10.3.0",
+    "prettier": "^3.8.3",
+    "tsx": "^4.21.0",
+    "vitest": "^4.1.5"
+  }
+}
